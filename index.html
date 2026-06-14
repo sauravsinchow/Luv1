@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Surprise for You 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Dancing+Script:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── STARS BACKGROUND ─────────────────────────────────────────── -->
+  <div id="stars-container" aria-hidden="true"></div>
+
+  <!-- ─── FLOATING HEARTS (global, shown on celebration) ──────────── -->
+  <div id="hearts-container" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       SCREEN 1 · HOME
+  ═════════════════════════════════════════════════════════════════ -->
+  <section id="screen-home" class="screen active">
+    <div class="screen-content home-content">
+
+      <!-- Home character image -->
+      <div class="character-wrap" id="home-character">
+        <img src="assets/pic1.png" alt="Happy character" class="char-img beagle-img" />
+      </div>
+
+      <h1 class="home-title">
+        I have a surprise for you Lav,<br/>
+        <span class="highlight">wanna see?</span>
+      </h1>
+
+      <div class="btn-group">
+        <button class="btn btn-yes" id="btn-yes-home">YES 🎉</button>
+        <button class="btn btn-no" id="btn-no-home">NO 🙈</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       SCREEN 2 · NO SCREEN
+  ═════════════════════════════════════════════════════════════════ -->
+  <section id="screen-no" class="screen">
+    <div class="screen-content no-content">
+
+      <!-- No screen character image — replace assets/character-sad.png with your own pic -->
+      <div class="character-wrap">
+        <img src="assets/pic2.png" alt="Sad character" class="char-img beagle-img" />
+      </div>
+
+      <h2 class="no-title">Aww, Please? 🥺</h2>
+      <p class="no-subtitle">I promise it's something really sweet...</p>
+
+      <button class="btn btn-tryagain" id="btn-tryagain">Try Again 💕</button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       SCREEN 3 · GIFT SELECTION
+  ═════════════════════════════════════════════════════════════════ -->
+  <section id="screen-gifts" class="screen">
+    <div class="screen-content gifts-content">
+      <h2 class="gifts-title">Choose Your Gift 🎁</h2>
+      <p class="gifts-subtitle">Something special is waiting inside...</p>
+
+      <div class="gifts-grid">
+
+        <!-- Gift 1: Love Letter -->
+        <div class="gift-card" id="gift-1" tabindex="0" role="button" aria-label="Open Love Letter">
+          <div class="gift-icon-wrap">
+            <div class="gift-box g1">
+              <div class="gift-lid"></div>
+              <div class="gift-body"></div>
+              <div class="gift-ribbon-h"></div>
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-bow"></div>
+            </div>
+          </div>
+          <div class="gift-emoji">💌</div>
+          <h3 class="gift-name">A Letter for You</h3>
+          <p class="gift-hint">From my heart to yours</p>
+        </div>
+
+        <!-- Gift 2: Our Song -->
+        <div class="gift-card" id="gift-2" tabindex="0" role="button" aria-label="Open Our Song">
+          <div class="gift-icon-wrap">
+            <div class="gift-box g2">
+              <div class="gift-lid"></div>
+              <div class="gift-body"></div>
+              <div class="gift-ribbon-h"></div>
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-bow"></div>
+            </div>
+          </div>
+          <div class="gift-emoji">🎵</div>
+          <h3 class="gift-name">Our Song</h3>
+          <p class="gift-hint">Press play & feel it</p>
+        </div>
+
+        <!-- Gift 3: Why I Love You -->
+        <div class="gift-card" id="gift-3" tabindex="0" role="button" aria-label="Open Why I Love You">
+          <div class="gift-icon-wrap">
+            <div class="gift-box g3">
+              <div class="gift-lid"></div>
+              <div class="gift-body"></div>
+              <div class="gift-ribbon-h"></div>
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-bow"></div>
+            </div>
+          </div>
+          <div class="gift-emoji">❤️</div>
+          <h3 class="gift-name">Why I Love You</h3>
+          <p class="gift-hint">10 reasons + more</p>
+        </div>
+
+      </div>
+
+      <button class="btn btn-back" id="btn-back-gifts">← Go Back</button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       MODAL · LOVE LETTER (Gift 1)
+  ═════════════════════════════════════════════════════════════════ -->
+  <div id="modal-letter" class="modal" role="dialog" aria-modal="true" aria-label="Love Letter">
+    <div class="modal-overlay" id="letter-overlay"></div>
+    <div class="letter-wrap">
+      <button class="modal-close" id="close-letter" aria-label="Close letter">✕</button>
+      <div class="letter-paper">
+        <div class="letter-decoration top">❧</div>
+        <p class="letter-salutation">My Lav,</p>
+        <div class="letter-body">
+          <p>Every day with you feels special.</p>
+          <p>You make ordinary moments beautiful,<br/>and every memory with you becomes<br/>something I treasure.</p>
+          <p>Thank you for your kindness,<br/>your support,<br/>your laughter,<br/>and for simply being <em>you</em>.</p>
+          <p>No matter what happens,<br/>you will always have a very special<br/>place in my heart.</p>
+        </div>
+        <p class="letter-sign">Love,<br/><span>Saurabh ❤️</span></p>
+        <div class="letter-decoration bottom">❧</div>
+        <div class="letter-stamp">💌</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       SCREEN 4 · MUSIC PLAYER (Gift 2)
+  ═════════════════════════════════════════════════════════════════ -->
+  <section id="screen-music" class="screen">
+    <div class="screen-content music-content">
+
+      <!-- Floating music notes (JS will add more) -->
+      <div id="notes-container" aria-hidden="true"></div>
+
+      <h2 class="music-title">🎵 Our Song</h2>
+
+      <div class="player-wrap">
+        <!-- Vinyl record -->
+        <div class="vinyl-wrap" id="vinyl-wrap">
+          <div class="vinyl" id="vinyl-disc">
+            <div class="vinyl-label">
+              <span>♫</span>
+              <small>Our Song</small>
+            </div>
+          </div>
+          <div class="vinyl-shine"></div>
+        </div>
+
+        <!-- Song info -->
+        <div class="song-info">
+          <p class="song-name" id="song-name">Our Song</p>
+          <p class="song-artist">♡ Saurabh &amp; Lav ♡</p>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-wrap">
+          <span class="time" id="current-time">0:00</span>
+          <div class="progress-bar" id="progress-bar" role="slider" aria-label="Song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-thumb" id="progress-thumb"></div>
+          </div>
+          <span class="time" id="total-time">0:00</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="player-controls">
+          <button class="ctrl-btn" id="btn-play" aria-label="Play/Pause">
+            <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+        </div>
+
+        <!-- Audio element — replace src with your actual file -->
+        <audio id="audio-player" preload="auto">
+          <source src="assets/song.mp3" type="audio/mpeg"/>
+          Your browser does not support audio.
+        </audio>
+      </div>
+
+      <button class="btn btn-back" id="btn-back-music">← Back to Gifts</button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       SCREEN 5 · WHY I LOVE YOU CAROUSEL (Gift 3)
+  ═════════════════════════════════════════════════════════════════ -->
+  <section id="screen-love" class="screen">
+    <div class="screen-content love-content">
+      <h2 class="love-title">Why I Love You ❤️</h2>
+
+      <div class="carousel-container">
+        <div class="carousel-track" id="carousel-track">
+
+          <!-- Cards injected by JS, but defined here for SEO / no-JS -->
+
+          <!-- Card 1 -->
+          <div class="love-card" data-index="0">
+            <div class="card-heart">❤️</div>
+            <h3>Your smile</h3>
+            <p>"Your smile can brighten even the hardest day."</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="love-card" data-index="1">
+            <div class="card-heart">❤️</div>
+            <h3>Your kindness</h3>
+            <p>"The way you care for people is one of the things I admire most."</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="love-card" data-index="2">
+            <div class="card-heart">❤️</div>
+            <h3>Your support</h3>
+            <p>"You believe in me even when I doubt myself."</p>
+          </div>
+          <!-- Card 4 -->
+          <div class="love-card" data-index="3">
+            <div class="card-heart">❤️</div>
+            <h3>Your laugh</h3>
+            <p>"Hearing your laugh instantly makes me happy."</p>
+          </div>
+          <!-- Card 5 -->
+          <div class="love-card" data-index="4">
+            <div class="card-heart">❤️</div>
+            <h3>Your patience</h3>
+            <p>"You always understand me, even during difficult moments."</p>
+          </div>
+          <!-- Card 6 -->
+          <div class="love-card" data-index="5">
+            <div class="card-heart">❤️</div>
+            <h3>Our conversations</h3>
+            <p>"I can talk to you for hours and never get bored."</p>
+          </div>
+          <!-- Card 7 -->
+          <div class="love-card" data-index="6">
+            <div class="card-heart">❤️</div>
+            <h3>Our memories</h3>
+            <p>"Every memory with you becomes one of my favorites."</p>
+          </div>
+          <!-- Card 8 -->
+          <div class="love-card" data-index="7">
+            <div class="card-heart">❤️</div>
+            <h3>My peace</h3>
+            <p>"No matter how chaotic life gets, talking to you calms me."</p>
+          </div>
+          <!-- Card 9 -->
+          <div class="love-card" data-index="8">
+            <div class="card-heart">❤️</div>
+            <h3>My inspiration</h3>
+            <p>"You inspire me to become a better version of myself."</p>
+          </div>
+          <!-- Card 10 -->
+          <div class="love-card" data-index="9">
+            <div class="card-heart">❤️</div>
+            <h3>Because you're you</h3>
+            <p>"Out of all the reasons, this is the biggest one."</p>
+          </div>
+          <!-- Final Card -->
+          <div class="love-card final-card" data-index="10">
+            <div class="card-heart big-heart">💖</div>
+            <p class="final-text">"If I had to choose again,<br/>I would still choose you.<br/><br/>Every single time."</p>
+            <p class="final-sign">Love,<br/><span>Saurabh ❤️</span></p>
+          </div>
+
+        </div><!-- /carousel-track -->
+      </div><!-- /carousel-container -->
+
+      <!-- Navigation -->
+      <div class="carousel-nav">
+        <button class="nav-btn" id="btn-prev" aria-label="Previous card">‹</button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+        <button class="nav-btn" id="btn-next" aria-label="Next card">›</button>
+      </div>
+
+
+      <button class="btn btn-back" id="btn-back-love">← Back to Gifts</button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       SCREEN 6 · FINAL QUESTION
+  ═════════════════════════════════════════════════════════════════ -->
+  <section id="screen-final" class="screen">
+    <div class="screen-content final-content">
+
+      <div class="final-question-wrap">
+        <div class="pulsing-heart" aria-hidden="true">💗</div>
+        <h2 class="final-q-title">One Last Question...</h2>
+        <p class="final-q-text">Will you keep being my favorite person forever?</p>
+
+        <div class="btn-group">
+          <button class="btn btn-yes" id="btn-yes-final">Yes 💕</button>
+          <button class="btn btn-yes-red" id="btn-no-final">Yes (but in red) ❤️</button>
+        </div>
+      </div>
+
+      <!-- Celebration (hidden until YES) -->
+      <div id="celebration" class="hidden">
+        <div id="confetti-container" aria-hidden="true"></div>
+        <div class="celebration-msg">
+          <div class="celeb-emoji">🎉</div>
+          <h2>Yay! ❤️</h2>
+          <p>"If there is one thing I know for sure,<br/>it's that life is better<br/>with you in it."</p>
+          <p class="celeb-sign">— Saurabh 💕</p>
+          <button class="btn btn-back btn-small" id="btn-back-final">← Back to Gifts</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
